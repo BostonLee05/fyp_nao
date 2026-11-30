@@ -3,6 +3,7 @@ from flask import Blueprint, jsonify, render_template, request
 from database import add_voice_command, delete_voice_command, get_voice_commands, update_voice_command
 from modules.voice_state import voice_state
 from modules.robot_services import robot_services
+import config
 
 
 voice_bp = Blueprint("voice", __name__, url_prefix="/api/voice")
@@ -55,6 +56,9 @@ def voice_recommendations():
         "success": True,
         "recommendations": snapshot["recommendations"],
         "recommendation_token": snapshot["recommendation_token"],
+        "recommendation_dismissal_storage_key": (
+            config.RECOMMENDATION_DISMISSAL_STORAGE_KEY
+        ),
     })
 
 

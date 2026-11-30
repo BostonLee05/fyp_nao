@@ -1,4 +1,5 @@
 const NAO_API_STORAGE_KEY = "nao_api_base";
+let recommendationDismissalStorageKey = "nao_recommendation_dismissed_token";
 
 function getApiBase() {
     const value = (localStorage.getItem(NAO_API_STORAGE_KEY) || "").replace(/\/+$/, "");
@@ -329,6 +330,31 @@ function renderNav(activePage) {
 
 let recommendationToastToken = 0;
 
+function isRecommendationDismissed(token) {
+    return String(token) === localStorage.getItem(
+        recommendationDismissalStorageKey
+    );
+}
+
+function dismissRecommendationForAllPages() {
+    if (recommendationToastToken) {
+        localStorage.setItem(
+            recommendationDismissalStorageKey,
+            String(recommendationToastToken)
+        );
+    }
+    document.getElementById("searchRecommendationToast")?.classList.add("hidden");
+}
+
+window.addEventListener("storage", (event) => {
+    if (
+        event.key === recommendationDismissalStorageKey
+        && event.newValue === String(recommendationToastToken)
+    ) {
+        document.getElementById("searchRecommendationToast")?.classList.add("hidden");
+    }
+});
+
 function renderRecommendationToast(recommendations) {
     const toast = document.getElementById("searchRecommendationToast");
     const list = document.getElementById("searchRecommendationList");
@@ -351,9 +377,16 @@ function renderRecommendationToast(recommendations) {
 async function pollRecommendations() {
     try {
         const response = await apiFetch(`/api/voice/recommendations?t=${Date.now()}`);
+        if (response.recommendation_dismissal_storage_key) {
+            recommendationDismissalStorageKey = response.recommendation_dismissal_storage_key;
+        }
         const token = Number(response.recommendation_token || 0);
         if (!token || token === recommendationToastToken) return;
         recommendationToastToken = token;
+        if (isRecommendationDismissed(token)) {
+            document.getElementById("searchRecommendationToast")?.classList.add("hidden");
+            return;
+        }
         renderRecommendationToast(response.recommendations || []);
     } catch (_) {
         // The voice page reports backend errors; other pages should remain quiet.
@@ -363,7 +396,7 @@ async function pollRecommendations() {
 function initRecommendationToast() {
     const close = document.getElementById("searchToastClose");
     close?.addEventListener("click", () => {
-        document.getElementById("searchRecommendationToast")?.classList.add("hidden");
+        dismissRecommendationForAllPages();
     });
     pollRecommendations();
     setInterval(pollRecommendations, 1500);
