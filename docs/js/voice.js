@@ -81,7 +81,9 @@ async function refreshVoice() {
             && voice.recommendation_token !== voiceState.lastRecommendationToken
         ) {
             voiceState.lastRecommendationToken = voice.recommendation_token;
-            renderSearchRecommendations(voice.recommendations || []);
+            if (!isRecommendationDismissed(voice.recommendation_token)) {
+                renderSearchRecommendations(voice.recommendations || []);
+            }
         }
     } catch (error) {
         $("voiceStatusText").textContent = "Backend unavailable";
@@ -256,5 +258,6 @@ loadCommands();
 setInterval(refreshVoice, 1500);
 
 $("searchToastClose")?.addEventListener("click", () => {
-    $("searchRecommendationToast")?.classList.add("hidden");
+    recommendationToastToken = voiceState.lastRecommendationToken;
+    dismissRecommendationForAllPages();
 });

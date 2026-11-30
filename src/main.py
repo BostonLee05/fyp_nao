@@ -27,6 +27,9 @@ from routes.settings import settings_bp
 from routes.voice import voice_bp, voice_page_bp
 
 app = Flask(__name__)
+app.config["RECOMMENDATION_DISMISSAL_STORAGE_KEY"] = (
+    config.RECOMMENDATION_DISMISSAL_STORAGE_KEY
+)
 app.jinja_loader = ChoiceLoader([
     app.jinja_loader,
     FileSystemLoader(os.path.join(os.path.dirname(__file__), "..", "docs")),

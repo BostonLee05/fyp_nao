@@ -25,3 +25,10 @@ ATTENDANCE_COOLDOWN_SECONDS = 5
 # Debug
 # -----------------------------
 DEBUG = True
+
+# -----------------------------
+# Frontend recommendation popup
+# -----------------------------
+# The browser stores the recommendation token dismissed by the user. Keeping
+# the key here makes the setting available to all Flask-rendered pages.
+RECOMMENDATION_DISMISSAL_STORAGE_KEY = "nao_recommendation_dismissed_token"
