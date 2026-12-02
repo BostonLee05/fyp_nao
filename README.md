@@ -355,18 +355,22 @@ Visitors do not need to:
 
 # Supabase setup
 
-1. Create a Supabase project.
-2. Open the Supabase SQL Editor.
-3. Run the repository database migrations.
-4. Confirm these tables exist:
+The application connects to an already-provisioned Supabase PostgreSQL database.
+This repository does not include SQL migration files or instructions to create
+the schema from scratch. If you are setting up a new Supabase project, obtain
+the database schema from the project owner before running the application.
+
+For the existing project:
+
+1. Confirm these tables exist:
    - `students`
    - `programmes`
    - `classes`
    - `class_enrollments`
    - `attendance_sessions`
    - `attendance`
-5. Set `SUPABASE_DATABASE_URL` in the Flask laptop or backend `.env`.
-6. Restart Flask after changing the database configuration.
+2. Set `SUPABASE_DATABASE_URL` in the Flask laptop or backend `.env`.
+3. Restart Flask after changing the database configuration.
 
 The active database connection is PostgreSQL in `src/database.py`.
 `src/classroom.db` is an archived migration source, not the active database.

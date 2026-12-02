@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | NAO Smart Classroom</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="content">
+        <h1>Page not found</h1>
+        <p>The page you requested does not exist.</p>
+        <a href="{{ url_for('home.dashboard') }}">Return to dashboard</a>
+    </main>
+</body>
+</html>

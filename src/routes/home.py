@@ -62,7 +62,7 @@ def inject_robot_status():
     }
 
 
-@home_bp.errorhandler(404)
+@home_bp.app_errorhandler(404)
 def page_not_found(error):
     """
     Custom 404 page.
@@ -73,7 +73,7 @@ def page_not_found(error):
     ), 404
 
 
-@home_bp.errorhandler(500)
+@home_bp.app_errorhandler(500)
 def internal_server_error(error):
     """
     Custom 500 page.
