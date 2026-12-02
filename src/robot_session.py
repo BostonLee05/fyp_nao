@@ -1,7 +1,7 @@
 """
 robot.py
 Central Robot Session Manager for the NAO Smart Classroom system.
-Ps. Not sure what this need ornot yet
+
 """
 
 from __future__ import annotations

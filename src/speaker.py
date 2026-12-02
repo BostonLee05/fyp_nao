@@ -5,12 +5,7 @@ import pyttsx3
 
 
 class Speaker:
-    """Speak through NAO with body-language animation when available.
-
-    ``ALAnimatedSpeech`` understands NAOqi animation tags embedded in the
-    sentence.  We keep the laptop fallback plain because pyttsx3 should never
-    try to pronounce those tags.
-    """
+    """Speak through NAO with body-language animation when available."""
 
     DEFAULT_GESTURE = "animations/Stand/Gestures/Explain_1"
 

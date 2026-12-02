@@ -136,9 +136,6 @@ class VoiceRecognition:
 
         # Initialize Whisper Model
         print("[VoiceRecognition] Initializing Whisper model...")
-        # CUDA may be unavailable even when faster-whisper itself imports
-        # successfully (for example, when cuBLAS DLLs are missing). CPU INT8
-        # is slower but reliable for short NAO utterances.
         self.model = WhisperModel("base", device="cpu", compute_type="int8")
 
         # Initialize NAO Audio Recorder proxy if session exists
@@ -192,10 +189,6 @@ class VoiceRecognition:
             self._vad_load_attempted = True
             started_at = time.perf_counter()
             try:
-                # Silero's TorchScript model calls torch.jit.load(), which
-                # PyTorch does not support on Python 3.14+. Use the bundled
-                # ONNX model there instead; it has the same VAD interface and
-                # avoids the warning and the impending TorchScript failure.
                 use_onnx = sys.version_info >= (3, 14)
                 self.vad_model = load_silero_vad(onnx=use_onnx)
                 if self.vad_model is None:
@@ -379,9 +372,6 @@ class VoiceRecognition:
 
         transcription_started_at = time.perf_counter()
         try:
-            # Pass decoded audio to faster-whisper instead of a filename.
-            # This avoids a PyAV compatibility issue where av.open() does not
-            # accept faster-whisper's metadata_errors argument.
             audio = self._read_audio_for_whisper(speech_audio_path)
             segments, _ = self.model.transcribe(
                 audio,

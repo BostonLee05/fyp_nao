@@ -1,8 +1,6 @@
 """
 nao_api.py
 
-Centralized NAO Robot API Manager
-
 This file is the ONLY place that should communicate directly
 with qi.Session().
 
